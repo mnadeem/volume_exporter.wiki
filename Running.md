@@ -23,6 +23,9 @@ go run main.go --volume-dir=practices:E:\practices
 Add as a sidecar
 
 ```
+          - name: prometheus-config
+            mountPath: /etc/prometheus
+            readOnly: true
         - name: volume-exporter
           image:  mnadeem/volume_exporter
           imagePullPolicy: "Always"
@@ -41,6 +44,15 @@ Add as a sidecar
             configMap:
               defaultMode: 420
               name: prometheus
+
+    volumeClaimTemplates:
+    - metadata:
+        name: prometheus-data
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 15Gi
 ```
 
 ![](https://github.com/mnadeem/volume_exporter/blob/master/docs/img/metrics_cloud1.png?raw=true)
