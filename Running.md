@@ -23,9 +23,6 @@ go run main.go --volume-dir=practices:E:\practices
 Add as a sidecar
 
 ```
-          - name: prometheus-config
-            mountPath: /etc/prometheus
-            readOnly: true
         - name: volume-exporter
           image:  mnadeem/volume_exporter
           imagePullPolicy: "Always"
