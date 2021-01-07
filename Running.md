@@ -20,3 +20,25 @@ go run main.go --volume-dir=practices:E:\practices
 
 # Deploy It in Cloud
 
+Add as a sidecar
+
+```
+        - name: volume-exporter
+          image:  mnadeem/volume_exporter
+          imagePullPolicy: "Always"
+          args:
+            - --volume-dir=prometheus:/prometheus
+          ports:
+          - name: metrics-volume
+            containerPort: 9888
+          volumeMounts:
+          - mountPath: /prometheus
+            name: prometheus-data
+            readOnly: true
+```
+
+![](https://github.com/mnadeem/volume_exporter/blob/master/docs/img/metrics_cloud1.png?raw=true)
+
+![](https://github.com/mnadeem/volume_exporter/blob/master/docs/img/metrics_cloud2.png?raw=true)
+
+![](https://github.com/mnadeem/volume_exporter/blob/master/docs/img/metrics_cloud3.png?raw=true)
