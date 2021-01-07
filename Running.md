@@ -35,6 +35,12 @@ Add as a sidecar
           - mountPath: /prometheus
             name: prometheus-data
             readOnly: true
+        restartPolicy: Always
+        volumes:
+          - name: prometheus-config
+            configMap:
+              defaultMode: 420
+              name: prometheus
 ```
 
 ![](https://github.com/mnadeem/volume_exporter/blob/master/docs/img/metrics_cloud1.png?raw=true)
