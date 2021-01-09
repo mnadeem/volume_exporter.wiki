@@ -60,4 +60,4 @@ Add as a sidecar
 
 
 ### Next
-**[Running](https://github.com/mnadeem/volume_exporter/wiki/Prometheus-Alert)**
+**[Alerts](https://github.com/mnadeem/volume_exporter/wiki/Prometheus-Alert)**
