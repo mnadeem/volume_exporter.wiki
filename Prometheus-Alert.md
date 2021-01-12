@@ -13,3 +13,5 @@ Add the following to your alerts rule
             description: Volume running out (> 90%)
 
 ```
+
+Refer [this](https://github.com/mnadeem/openshift-templates/blob/main/prometheus-template.yaml) for detailed example
