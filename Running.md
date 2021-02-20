@@ -18,6 +18,20 @@ go run main.go --volume-dir=practices:E:\practices
 
 ![](https://github.com/mnadeem/volume_exporter/blob/master/docs/img/metrics_docker_run.png?raw=true)
 
+# Docker Compose Locally
+
+````bash
+  volume_exporter:
+    image: mnadeem/volume_exporter
+    command: ["--volume-dir=tempo:/tmp/tempo", "--volume-dir=logs:/app/logs", "--volume-dir=loki:/tmp/loki"]
+    volumes:
+      - ./data/logs:/app/logs
+      - ./data/tempo-data:/tmp/tempo
+      - ./data/loki-data:/tmp/loki
+    ports:
+      - 9889:9888
+````
+
 # Deploy It in Cloud
 
 Add as a sidecar
